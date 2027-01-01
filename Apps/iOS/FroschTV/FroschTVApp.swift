@@ -1,0 +1,19 @@
+import SwiftUI
+import FroschKit
+
+@main
+struct FroschTVApp: App {
+    @StateObject private var model = AppModel()
+
+    var body: some Scene {
+        WindowGroup {
+            RootView()
+                .environmentObject(model)
+                .preferredColorScheme(model.settings.theme == .hell ? .light : .dark)
+                .tint(model.accent)
+                .onOpenURL { url in
+                    Task { await model.handleOAuthRedirect(url) }
+                }
+        }
+    }
+}

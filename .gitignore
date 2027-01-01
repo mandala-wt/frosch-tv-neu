@@ -1,0 +1,14 @@
+.DS_Store
+xcuserdata/
+DerivedData/
+build/
+build-*/
+dist/
+*.ipa
+*.xcuserstate
+Config/Secrets.xcconfig
+.env
+.env.*
+*.mobileprovision
+.swiftpm/
+FroschKit/.build/
