@@ -5,8 +5,11 @@ on:
   push:
     branches:
       - main
-      - "cursor/**"
   workflow_dispatch:
+
+concurrency:
+  group: ios-unsigned-ipa-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   test-and-ipa:
